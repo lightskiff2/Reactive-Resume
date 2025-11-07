@@ -67,10 +67,7 @@ export const sectionsSchema = z.object({
     id: z.literal("profiles"),
     items: z.array(profileSchema),
   }),
-  projects: sectionSchema.extend({
-    id: z.literal("projects"),
-    items: z.array(projectSchema),
-  }),
+  projects: sectionSchema.extend({    id: z.literal("projects"),    items: z.array(projectSchema),    showTimeline: z.boolean().default(true),  }),
   publications: sectionSchema.extend({
     id: z.literal("publications"),
     items: z.array(publicationSchema),

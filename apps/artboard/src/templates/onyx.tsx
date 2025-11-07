@@ -20,6 +20,7 @@ import React, { Fragment } from "react";
 
 import { BrandIcon } from "../components/brand-icon";
 import { Picture } from "../components/picture";
+import { Timeline } from "../components/timeline";
 import { useArtboardStore } from "../store/artboard";
 import type { TemplateProps } from "../types/template";
 
@@ -440,25 +441,30 @@ const Projects = () => {
   const section = useArtboardStore((state) => state.resume.sections.projects);
 
   return (
-    <Section<Project> section={section} urlKey="url" summaryKey="summary" keywordsKey="keywords">
-      {(item) => (
-        <div className="flex items-start justify-between">
-          <div className="text-left">
-            <LinkedEntity
-              name={item.name}
-              url={item.url}
-              separateLinks={section.separateLinks}
-              className="font-bold"
-            />
-            <div>{item.description}</div>
-          </div>
+    <div>
+      {section.showTimeline && <Timeline projects={section.items} />}
+      <Section<Project> section={section} urlKey="url" summaryKey="summary" keywordsKey="keywords">
+        {(item) => (
+          <div className="flex items-start justify-between">
+            <div className="text-left">
+              <LinkedEntity
+                name={item.name}
+                url={item.url}
+                separateLinks={section.separateLinks}
+                className="font-bold"
+              />
+              <div>{item.description}</div>
+            </div>
 
-          <div className="shrink-0 text-right">
-            <div className="font-bold">{item.date}</div>
+            <div className="shrink-0 text-right">
+              <div className="font-bold">
+                {item.date?.start && `${item.date.start} ~ ${item.date?.end || 'Present'}`}
+              </div>
+            </div>
           </div>
-        </div>
-      )}
-    </Section>
+        )}
+      </Section>
+    </div>
   );
 };
 
