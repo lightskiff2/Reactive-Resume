@@ -6,7 +6,7 @@ import { defaultItem, defaultUrl, itemSchema, urlSchema } from "../shared";
 export const projectSchema = itemSchema.extend({
   name: z.string().min(1),
   description: z.string(),
-  date: z.string(),
+  date: z.object({ start: z.string().optional(), end: z.string().optional() }).optional(),
   summary: z.string(),
   keywords: z.array(z.string()).default([]),
   url: urlSchema,
@@ -20,7 +20,7 @@ export const defaultProject: Project = {
   ...defaultItem,
   name: "",
   description: "",
-  date: "",
+  date: undefined,
   summary: "",
   keywords: [],
   url: defaultUrl,
